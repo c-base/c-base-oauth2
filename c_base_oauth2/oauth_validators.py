@@ -3,7 +3,7 @@ from oauthlib.oauth2 import UnauthorizedClientError
 
 
 class MissingSigningAlgorithmError(UnauthorizedClientError):
-    description = "Set the application's Algorithm to RS256 in the OAuth admin to enable OpenID Connect."
+    description = "Select a signing algorithm for this application in the OAuth admin."
 
     @property
     def headers(self):
