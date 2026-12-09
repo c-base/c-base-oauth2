@@ -27,23 +27,20 @@
     <form class="mt-4" method="post" action="{% url 'alien_login' %}">
       {% csrf_token %}
 
-      <div class="input-group mb-3">
-        <div class="input-group-append">
-          <span class="input-group-text"><i class="fas fa-user"></i></span>
-        </div>
-        <input type="text" name="username" class="form-control input_user" value="" 
-               placeholder="Username">
+      <div class="form-group">
+        <label class="sr-only" for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" class="form-control form-control-lg"
+               placeholder="Username" autocomplete="username" autocapitalize="none"
+               autocorrect="off" spellcheck="false" required autofocus>
       </div>
 
-      <div class="input-group mb-3">
-        <div class="input-group-append">
-          <span class="input-group-text"><i class="fas fa-user"></i></span>
-        </div>
-        <input type="password" name="password" class="form-control input_user" value="" 
-               placeholder="Password">
+      <div class="form-group">
+        <label class="sr-only" for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" class="form-control form-control-lg"
+               placeholder="Password" autocomplete="current-password" required>
       </div>
 
-      <input type="submit" class="w-100 btn btn-large btn-success" value="Login">
+      <input type="submit" class="w-100 btn btn-lg btn-success" value="Login">
       <input type="hidden" name="next" value="{{ next }}">
     </form>
 
@@ -52,7 +49,7 @@
 
     <h4 class="mt-5">Are you a c-base member?</h4>
     <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" 
-       class="w-100 btn btn-large btn-outline-secondary">
+       class="w-100 btn btn-lg btn-outline-secondary">
       Login with your c-base LDAP account
     </a>
 

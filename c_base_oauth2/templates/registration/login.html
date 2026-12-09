@@ -40,29 +40,26 @@
     <form class="mt-4" method="post" action="{% url 'login' %}">
       {% csrf_token %}
 
-      <div class="input-group mb-3">
-        <div class="input-group-append">
-          <span class="input-group-text"><i class="fas fa-user"></i></span>
-        </div>
-        <input type="text" name="username" class="form-control input_user" value="" 
-               placeholder="Your c-base crew name">
+      <div class="form-group">
+        <label class="sr-only" for="id_username">Your c-base crew name</label>
+        <input type="text" name="username" id="id_username" class="form-control form-control-lg"
+               placeholder="Your c-base crew name" autocomplete="username" autocapitalize="none"
+               autocorrect="off" spellcheck="false" required autofocus>
       </div>
 
-      <div class="input-group mb-3">
-        <div class="input-group-append">
-          <span class="input-group-text"><i class="fas fa-user"></i></span>
-        </div>
-        <input type="password" name="password" class="form-control input_user" value="" 
-               placeholder="Password">
+      <div class="form-group">
+        <label class="sr-only" for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" class="form-control form-control-lg"
+               placeholder="Password" autocomplete="current-password" required>
       </div>
 
-      <input type="submit" class="w-100 btn btn-large btn-primary" value="Login">
+      <input type="submit" class="w-100 btn btn-lg btn-primary" value="Login">
       <input type="hidden" name="next" value="{{ next }}">
     </form>
 
     <h4 class="mt-5">Not a c-base member?</h4>
     <a href="{% url 'alien_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}" id="alien-btn"
-       class="w-100 btn btn-large btn-outline-secondary">
+       class="w-100 btn btn-lg btn-outline-secondary">
       <img style="width: 48px;"
            src="{% static 'alien.svg' %}">&nbsp;Login with your ALIEN account
     </a>
