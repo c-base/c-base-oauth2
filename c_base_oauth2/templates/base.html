@@ -3,6 +3,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}OAuth 2{% endblock title %} - login with c-base</title>
     <link href="{% static 'bootstrap.min.css' %}" rel="stylesheet">
     <style>
@@ -33,12 +34,31 @@
         .block-center .block-center-heading {
             margin-bottom: 10px;
         }
+        .site-logo {
+            width: 32%;
+            min-width: 140px;
+            max-width: 240px;
+        }
+        /* Phones: use the full width and keep headings in proportion. */
+        @media (max-width: 575.98px) {
+            body {
+                padding-top: 20px;
+                padding-bottom: 20px;
+            }
+            .block-center {
+                padding: 20px 16px 24px;
+            }
+            .block-center h1 { font-size: 1.75rem; }
+            .block-center h2 { font-size: 1.4rem; }
+            .block-center h3 { font-size: 1.3rem; }
+            .block-center h4 { font-size: 1.15rem; }
+        }
     </style>
     {% block extra_css %}{% endblock extra_css %}
   </head>
   <body>
     <div class="container text-center mb-4">
-      <a href="{% url 'user_profile' %}"><img  src="{% static 'c-base-logo.png' %}" style="width: 32%;"></a>
+      <a href="{% url 'user_profile' %}"><img class="site-logo" src="{% static 'c-base-logo.png' %}" alt="c-base"></a>
     </div>
     <!-- begin page content -->
     {% block content %}{% endblock content %}
