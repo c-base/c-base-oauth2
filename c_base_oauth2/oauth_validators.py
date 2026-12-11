@@ -5,14 +5,6 @@ from oauthlib.oauth2 import UnauthorizedClientError
 class MissingSigningAlgorithmError(UnauthorizedClientError):
     description = "Select a signing algorithm for this application in the OAuth admin."
 
-    @property
-    def headers(self):
-        return {
-            "Content-Type": "application/json",
-            "Cache-Control": "no-store",
-            "Pragma": "no-cache",
-        }
-
 
 class CustomOAuth2Validator(OAuth2Validator):
     def finalize_id_token(self, id_token, token, token_handler, request):
